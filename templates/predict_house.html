@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>House Price Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      padding-top: 40px;
+    }
+    form {
+      background: #fff;
+      display: inline-block;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      text-align: left;
+      width: 350px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      border: none;
+      padding: 10px;
+    }
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+    p {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏡 House Price Prediction</h1>
+
+  <form method="post">
+
+    <label>Enter the Size (sq. ft.):</label>
+    <input type="number" step="any" name="size" required>
+
+    <label>Enter the No. of Bedrooms:</label>
+    <input type="number" name="bedrooms" required>
+
+    <label>Enter the No. of Bathrooms:</label>
+    <input type="number" name="bathrooms" required>
+
+    <label>Enter the Age of House (years):</label>
+    <input type="number" name="age" required>
+
+    <label>Enter the Distance to City Center (Miles):</label>
+    <input type="number" step="any" name="distance" required>
+
+    <input type="submit" value="Predict Price">
+
+    {% if predicted_price is not none %}
+      <p>Predicted Price: ₹{{ predicted_price }}</p>
+    {% elif error %}
+      <p style="color:red;">Error: {{ error }}</p>
+    {% endif %}
+
+  </form>
+
+</body>
+</html>
